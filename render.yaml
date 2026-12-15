@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ratemaster-supplier-price-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: PORT
+        value: "10000"
+      - key: DB_PATH
+        value: data/bot.sqlite3
+      - key: UPLOAD_DIR
+        value: data/uploads
+      - key: PYTHONUNBUFFERED
+        value: "1"
